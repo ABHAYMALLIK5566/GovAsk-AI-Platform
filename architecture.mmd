@@ -1,0 +1,27 @@
+graph TD
+    subgraph Frontend Tier
+        CP[Citizen Portal<br>Next.js / React]
+        AP[Admin Portal<br>Next.js / React]
+    end
+
+    subgraph Backend API Tier
+        FastAPI[Python FastAPI Server]
+        RAG[RAG Pipeline<br>Embedding & LLM Orchestration]
+    end
+
+    subgraph Data Tier
+        PG[(PostgreSQL DB)]
+        VectorDB[(Vector Store<br>pgvector)]
+    end
+    
+    subgraph External Services
+        LLM[OpenAI / LLM Provider API]
+    end
+
+    CP <-->|REST / JSON| FastAPI
+    AP <-->|REST / JSON| FastAPI
+    
+    FastAPI <--> RAG
+    RAG <-->|SQL / Vector Queries| PG
+    RAG <-->|SQL / Vector Queries| VectorDB
+    RAG <-->|API Calls| LLM

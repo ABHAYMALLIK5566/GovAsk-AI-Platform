@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor Citizen
+    participant Portal as Citizen Portal
+    participant API as FastAPI Backend
+    participant Emb as Embedding Model
+    participant DB as PostgreSQL (pgvector)
+    participant LLM as Large Language Model
+
+    Citizen->>Portal: Enters Query
+    Portal->>API: POST /api/chat {query}
+    
+    API->>Emb: Generate embedding for query
+    Emb-->>API: Returns Query Vector
+    
+    API->>DB: Cosine Similarity Search (<=>) on document_chunks
+    DB-->>API: Returns Top K relevant document chunks
+    
+    API->>LLM: Prompt = Context (Chunks) + User Query
+    LLM-->>API: Generated AI Response
+    
+    API-->>Portal: JSON Response {answer}
+    Portal-->>Citizen: Displays response to user
